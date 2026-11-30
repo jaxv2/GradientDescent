@@ -1,6 +1,6 @@
 // ui.js
 // Everything on screen that is not the road: the heads-up display, the title
-// and finish screens, the leaderboard, and the share buttons.
+// and finish screens, and the leaderboard.
 // The game tells this file what happened ("the player hit Reviewer 2");
 // this file decides how to show it.
 
@@ -108,19 +108,6 @@ export function createUI({ game, onDrive, sfx }) {
     } catch { say('Could not reach the leaderboard. Check your connection and try again.', 'bad'); $('postBtn').disabled = false; }
   });
 
-  // ---------- sharing ----------
-  const caption = () =>
-    `${formatTime(result.ms)} from Bondi to Barangaroo in Gradient Descent: Sydney. ${verdictFor(result.ms / 1000)}. ${BADGES[result.badge]}. Beat it: ${location.origin}`;
-  function setShareLinks() {
-    $('xLink').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption())}`;
-    $('liLink').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin)}`;
-  }
-  $('copyBtn').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(caption()); $('copyBtn').textContent = 'Copied'; }
-    catch { $('copyBtn').textContent = 'Copy failed'; }
-    setTimeout(() => { $('copyBtn').textContent = 'Copy caption'; }, 1600);
-  });
-
   // ---------- screens ----------
   function startDrive() {
     $('title').hidden = true; $('finish').hidden = true; $('hud').hidden = false; $('mute').hidden = false;
@@ -142,7 +129,6 @@ export function createUI({ game, onDrive, sfx }) {
     const best = Number(store.get('gd.best')) || Infinity;
     if (r.ms < best) store.set('gd.best', String(r.ms));
     if (r.ms < TUNING.MIN_MS) $('postForm').hidden = true;
-    setShareLinks();
     loadBoard();
   }
 

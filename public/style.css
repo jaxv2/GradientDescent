@@ -95,8 +95,6 @@ a { color: var(--deep-coral); }
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn-go { align-self: flex-start; font-family: var(--display); font-weight: 400; letter-spacing: .02em; text-transform: none; font-size: 30px; background: var(--sun); padding: 8px 36px 10px; border-width: 3px; }
-.btn-quiet { background: var(--paper); box-shadow: 2px 2px 0 var(--ink); padding: 6px 12px; font-size: 16px; }
-.btn-quiet:hover { background: var(--sand); }
 
 .rules { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
 .rules li { padding-left: 14px; border-left: 4px solid var(--coral); }
@@ -138,8 +136,6 @@ a { color: var(--deep-coral); }
 .post-msg { margin: 0; min-height: 1.35em; font-size: 16px; font-weight: 600; }
 .post-msg.bad { color: var(--deep-coral); }
 .post-msg.good { color: #0f7d4a; }
-.share { display: flex; flex-direction: column; gap: 10px; }
-.share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* The event card borrows the poster's own colours (dark green, gold) so it reads
    as the destination, not as one more panel of the game. */
