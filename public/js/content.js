@@ -52,9 +52,9 @@ export const LEGS = [
     deco: { every: 9, kinds: ['palm', 'palm', 'surfer'] },
     boards: [{ at: 0.45, side: 1, lines: ['WORLD MODEL SAYS', 'surf is up'] }],
     look: {
-      sky: ['#2f7fd1', '#8fd0ee', '#ffe2b0'],
-      ground: ['#ead39c', '#e1c88d'], rumble: ['#ffffff', '#19b5a5'],
-      road: ['#666973', '#61646e'], lane: '#f4efe6',
+      sky: ['#35b5c4', '#a5e3d6', '#fff0c4'],
+      ground: ['#f3dca0', '#ecd08e'], rumble: ['#fbf1dc', '#ff6b5a'],
+      road: ['#6d7180', '#676b7a'], lane: '#fbf1dc',
     },
   },
   {
@@ -70,9 +70,9 @@ export const LEGS = [
     deco: { every: 10, kinds: ['jac', 'lamp', 'jac'] },
     boards: [{ at: 0.3, side: -1, lines: ['NEW MATERIAL', 'discovered 4 s ago'] }],
     look: {
-      sky: ['#3a5fb0', '#f0a36b', '#ffd79a'],
-      ground: ['#caa68d', '#c29d84'], rumble: ['#ffffff', '#ffb347'],
-      road: ['#5d5f6b', '#585a66'], lane: '#f4efe6',
+      sky: ['#f08a5d', '#ffbf6e', '#ffe7ad'],
+      ground: ['#e9b99a', '#e2ae8d'], rumble: ['#fbf1dc', '#1aa6a0'],
+      road: ['#666a79', '#606473'], lane: '#fbf1dc',
     },
   },
   {
@@ -88,9 +88,9 @@ export const LEGS = [
     deco: { every: 12, kinds: ['lamp'] },
     boards: [],
     look: {
-      sky: ['#2a2f7a', '#c9508a', '#ff9a5a'],
-      ground: ['#1d5a8a', '#1a5480'], rumble: ['#8a94a6', '#5d6677'],
-      road: ['#565763', '#51525e'], lane: '#f4efe6',
+      sky: ['#d9546b', '#f58c62', '#ffd28a'],
+      ground: ['#1f8fa8', '#1b859d'], rumble: ['#fbf1dc', '#14213d'],
+      road: ['#5d6170', '#575b6a'], lane: '#fbf1dc',
     },
   },
   {
@@ -106,9 +106,9 @@ export const LEGS = [
     deco: { every: 9, kinds: ['bulbs', 'jac', 'bulbs', 'tester'] },
     boards: [{ at: 0.62, side: 1, lines: ['BENCHMARK', 'saturated since 2024'] }],
     look: {
-      sky: ['#17154a', '#6a2f8a', '#e0607a'],
-      ground: ['#1f4a3a', '#1b4335'], rumble: ['#ff4d5e', '#ffffff'],
-      road: ['#4c4d59', '#474854'], lane: '#f4efe6',
+      sky: ['#4a3382', '#b9477f', '#ff8f6b'],
+      ground: ['#2a8f78', '#24836d'], rumble: ['#ff6b5a', '#fbf1dc'],
+      road: ['#525566', '#4c4f60'], lane: '#fbf1dc',
     },
   },
   {
@@ -124,9 +124,9 @@ export const LEGS = [
     deco: { every: 11, kinds: ['lamp'] },
     boards: [],
     look: {
-      sky: ['#0b0d2a', '#2a1b55', '#5a2a6a'],
-      ground: ['#242a3a', '#20263a'], rumble: ['#ffb347', '#2a2a35'],
-      road: ['#3f404b', '#3a3b46'], lane: '#d8d2c6',
+      sky: ['#14213d', '#2b2f6e', '#5a3a8a'],
+      ground: ['#27335a', '#222d51'], rumble: ['#ffc94d', '#14213d'],
+      road: ['#454859', '#3f4253'], lane: '#fbf1dc',
     },
   },
   {
@@ -142,9 +142,9 @@ export const LEGS = [
     deco: { every: 10, kinds: ['arm', 'lamp', 'crate', 'arm'] },
     boards: [{ at: 0.8, side: -1, lines: ['WAITLIST', 'this way, slowly'] }],
     look: {
-      sky: ['#070a1f', '#141a45', '#2b2460'],
-      ground: ['#0f2f4a', '#0d2a44'], rumble: ['#ffb347', '#2a2a35'],
-      road: ['#393a45', '#343540'], lane: '#d8d2c6',
+      sky: ['#0f1a33', '#1d2b60', '#3d3384'],
+      ground: ['#14506b', '#114861'], rumble: ['#ffc94d', '#14213d'],
+      road: ['#3f4253', '#393c4d'], lane: '#fbf1dc',
     },
   },
 ];

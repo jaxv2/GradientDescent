@@ -91,7 +91,7 @@ export function buildTrack() {
     const b = segs.length;
     const excl = [];
 
-    deco(a + 10, 'gantry', 0, { lines: [L.theme.toUpperCase(), L.sign, L.where], style: li === 4 ? 'cirg' : 'leg' });
+    deco(a + 10, 'gantry', 0, { lines: [L.theme, L.sign, L.where], style: li === 4 ? 'cirg' : 'leg' });
 
     if (L.id === 'opera') {
       // The materials leg: the surface changes every couple of seconds.
@@ -111,15 +111,15 @@ export function buildTrack() {
       for (let i = g0; i < g1; i++) segs[i].gap = true;
       trig(g0 - 10, { k: 'jumpStart', to: (g1 + 10) * SEG });
       trig(g1 + 10, { k: 'jumpEnd' });
-      deco(g0 - 46, 'gantry', 0, { lines: ['TRANSLATION GAP AHEAD', 'Keep to the centre'], style: 'warn' });
+      deco(g0 - 46, 'gantry', 0, { lines: ['Translation gap ahead', 'Keep to the centre'], style: 'warn' });
       excl.push([g0 - 24, g1 + 24]);
     }
 
     if (L.id === 'luna') {
       trig(a + 250, { k: 'cam', n: 1 });
-      deco(a + 250, 'gantry', 0, { lines: ['SPEED CAMERA', 'Results may vary'], style: 'warn' });
+      deco(a + 250, 'gantry', 0, { lines: ['Speed camera', 'Results may vary'], style: 'warn' });
       trig(a + 520, { k: 'cam', n: 2 });
-      deco(a + 520, 'gantry', 0, { lines: ['SPEED CAMERA', 'Same test set'], style: 'warn' });
+      deco(a + 520, 'gantry', 0, { lines: ['Speed camera', 'Same test set'], style: 'warn' });
     }
 
     if (L.id === 'tunnel') {
@@ -160,7 +160,7 @@ export function buildTrack() {
   const finish = segs.length;
   piece(320, 0, 0, last);
   trig(finish, { k: 'finish' });
-  deco(finish, 'gantry', 0, { lines: ['REKODO', 'OFF THE RECORD'], style: 'finish' });
+  deco(finish, 'gantry', 0, { lines: ['Rekodo', 'OFF THE RECORD'], style: 'finish' });
   for (let i = finish + 12; i < segs.length - 10; i += 14) deco(i, 'lamp', (i % 28 ? 1 : -1) * 1.5);
 
   return {

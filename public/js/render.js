@@ -18,6 +18,7 @@ const rx = new Float32Array(DRAW + 2), ry = new Float32Array(DRAW + 2);
 const rw = new Float32Array(DRAW + 2), rc = new Float32Array(DRAW + 2);
 const ok = new Uint8Array(DRAW + 2);
 const SURF = [null, '#bfe6f5', '#d9b77a', '#26262c'];
+const INK = '#14213d';
 const MONO = '"Courier Prime", "Courier New", monospace';
 
 function quad(ctx, x1, y1, w1, x2, y2, w2, color) {
@@ -89,8 +90,8 @@ export function render(ctx, V, game, track, t, dt) {
         poly(ctx, wallC, x1 + a, y1, x2 + b, y2, x2 + b, c2, x1 + a, c1);             // right wall
         poly(ctx, '#0c0c12', x1 - a, c1, x2 - b, c2, x2 + b, c2, x1 + a, c1);         // ceiling
         const s1 = (y1 - c1) * 0.18, s2 = (y2 - c2) * 0.18;                             // safety stripe
-        poly(ctx, '#19b5a5', x1 - a, y1 - s1, x2 - b, y2 - s2, x2 - b, y2 - s2 * 1.25, x1 - a, y1 - s1 * 1.25);
-        poly(ctx, '#19b5a5', x1 + a, y1 - s1, x2 + b, y2 - s2, x2 + b, y2 - s2 * 1.25, x1 + a, y1 - s1 * 1.25);
+        poly(ctx, '#1aa6a0', x1 - a, y1 - s1, x2 - b, y2 - s2, x2 - b, y2 - s2 * 1.25, x1 - a, y1 - s1 * 1.25);
+        poly(ctx, '#1aa6a0', x1 + a, y1 - s1, x2 + b, y2 - s2, x2 + b, y2 - s2 * 1.25, x1 + a, y1 - s1 * 1.25);
         if (sg.i % 4 === 0) poly(ctx, '#ffe9b0', x1 - w1 * 0.16, c1, x2 - w2 * 0.16, c2, x2 + w2 * 0.16, c2, x1 + w1 * 0.16, c1);
       } else {
         ctx.fillStyle = L.ground[alt]; ctx.fillRect(-20, y2, W + 40, y1 - y2 + 1);
@@ -99,6 +100,8 @@ export function render(ctx, V, game, track, t, dt) {
         // The -1 overlaps each strip with the one behind it, hiding hairline seams.
         quad(ctx, x1, y1, w1 * 1.13, x2, y2 - 1, w2 * 1.13, L.rumble[alt]);
         quad(ctx, x1, y1, w1, x2, y2 - 1, w2, sg.surf ? SURF[sg.surf] : L.road[alt]);
+        const e1 = Math.max(1, w1 * 0.022), e2 = Math.max(0.6, w2 * 0.022);
+        for (const f of [-1.13, -1, 1, 1.13]) quad(ctx, x1 + w1 * f, y1, e1, x2 + w2 * f, y2 - 1, e2, INK);
         if (sg.disc) poly(ctx, 'rgba(57,217,138,.5)', x1 - w1, y1, x2 - w2, y2, x2 - w2 * 0.12, y2, x1 - w1 * 0.12, y1);
         if (alt) {
           const l1 = w1 / 45, l2 = w2 / 45;
@@ -114,7 +117,7 @@ export function render(ctx, V, game, track, t, dt) {
       ctx.fillRect(x1 - a - w1 * 9, top - lint, w1 * 9, y1 - top + lint);
       ctx.fillRect(x1 + a, top - lint, w1 * 9, y1 - top + lint);
       ctx.fillRect(x1 - a, top - lint, a * 2, lint);
-      ctx.fillStyle = '#ffb347'; ctx.fillRect(x1 - a, top - lint * 0.12, a * 2, lint * 0.12);
+      ctx.fillStyle = '#ffc94d'; ctx.fillRect(x1 - a, top - lint * 0.12, a * 2, lint * 0.12);
     }
 
     // Passwords along the tunnel walls. Cryptography is over; these are everyone's now.
@@ -126,7 +129,7 @@ export function render(ctx, V, game, track, t, dt) {
       const word = PASSWORDS[(sg.i / 12) % PASSWORDS.length | 0];
       ctx.font = `700 40px ${MONO}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       const len = ctx.measureText(word).width + 30;
-      ctx.fillStyle = 'rgba(255,179,71,.85)';
+      ctx.fillStyle = 'rgba(255,201,77,.9)';
       if (xf - xn > 24) { ctx.setTransform((xf - xn) / len, (mf - mn) / len, 0, hAvg / 150, xn + ox, mn + oy); ctx.fillText(word, 15, 0); }
       if (xn2 - xf2 > 24) { ctx.setTransform((xn2 - xf2) / len, (mn - mf) / len, 0, hAvg / 150, xf2 + ox, mf + oy); ctx.fillText(word, 15, 0); }
       ctx.setTransform(1, 0, 0, 1, ox, oy);
@@ -142,7 +145,7 @@ export function render(ctx, V, game, track, t, dt) {
   // Speed lines once the car has upgraded itself well past sensible.
   const m = game.mult();
   if (s.mode === 'drive' && m > 1.5) {
-    ctx.strokeStyle = `rgba(244,239,230,${Math.min(0.35, (m - 1.5) * 0.3)})`; ctx.lineWidth = V.DPR;
+    ctx.strokeStyle = `rgba(20,33,61,${Math.min(0.5, (m - 1.5) * 0.45)})`; ctx.lineWidth = 2 * V.DPR;
     for (let i = 0; i < 14; i++) {
       const a = (i / 14) * Math.PI * 2 + t * 3, r0 = Math.max(W, H) * (0.35 + ((i * 37 + (t * 9 | 0)) % 10) * 0.02);
       ctx.beginPath(); ctx.moveTo(W / 2 + Math.cos(a) * r0, HZ + Math.sin(a) * r0);

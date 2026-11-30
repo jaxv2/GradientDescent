@@ -107,7 +107,7 @@ function loop(now) {
 requestAnimationFrame(loop);
 
 // Signs on the road are drawn with the display fonts; make sure they are loaded.
-if (document.fonts) for (const f of ['400 20px "Bungee"', '700 20px "Barlow Condensed"', '700 20px "Courier Prime"']) document.fonts.load(f);
+if (document.fonts) for (const f of ['400 20px "Shrikhand"', '700 20px "Barlow Condensed"', '700 20px "Courier Prime"']) document.fonts.load(f);
 
 // A small window onto the game's state, used by automated browser checks.
 window.__gd = { game, track, V };

@@ -113,39 +113,48 @@ export function createUI({ game, onDrive, sfx }) {
     `${formatTime(result.ms)} from Bondi to Barangaroo in Gradient Descent: Sydney. ${verdictFor(result.ms / 1000)}. ${BADGES[result.badge]}. Beat it: ${location.origin}`;
 
   function drawCard() {
+    const INK = '#14213d', PAPER = '#fbf1dc', CORAL = '#ff6b5a', TEAL = '#1aa6a0', SUN = '#ffc94d';
     const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
     const x = c.getContext('2d');
-    const g = x.createLinearGradient(0, 0, 0, 630);
-    g.addColorStop(0, '#17154a'); g.addColorStop(0.55, '#6a2f8a'); g.addColorStop(1, '#e0607a');
-    x.fillStyle = g; x.fillRect(0, 0, 1200, 630);
-    // a road running off to the horizon on the right
-    x.fillStyle = '#0d0b1a'; x.beginPath(); x.moveTo(700, 630); x.lineTo(1010, 300); x.lineTo(1030, 300); x.lineTo(1260, 630); x.closePath(); x.fill();
-    x.fillStyle = '#f4efe6';
-    for (let i = 0; i < 6; i++) { const p = i / 6, y = 320 + p * p * 330, w = 3 + p * 16; x.fillRect(1020 - p * 60 - w / 2, y, w, 14 + p * 34); }
-    x.fillStyle = '#ffb347'; x.beginPath(); x.arc(1020, 300, 46, Math.PI, 0); x.fill();
-    x.fillStyle = 'rgba(13,11,26,.55)'; x.fillRect(0, 0, 1200, 630);
+    x.fillStyle = PAPER; x.fillRect(0, 0, 1200, 630);
+    // right-hand side: a striped sun over the sea, printed in three flat colours
+    x.save(); x.beginPath(); x.rect(760, 0, 440, 630); x.clip();
+    x.fillStyle = '#a5e3d6'; x.fillRect(760, 0, 440, 630);
+    x.fillStyle = SUN; x.beginPath(); x.arc(980, 300, 170, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = INK; x.lineWidth = 8; x.stroke();
+    x.fillStyle = '#a5e3d6';
+    for (let i = 0; i < 4; i++) { const yy = 330 + i * 34; x.fillRect(790, yy, 380, 8 + i * 4); }
+    x.fillStyle = TEAL; x.fillRect(760, 430, 440, 200);
+    x.fillStyle = INK; x.fillRect(760, 424, 440, 8);
+    x.fillStyle = PAPER; for (let i = 0; i < 3; i++) x.fillRect(790 + i * 60, 470 + i * 44, 300 - i * 40, 8);
+    x.restore();
+    x.fillStyle = INK; x.fillRect(756, 0, 8, 630);
+    x.strokeStyle = INK; x.lineWidth = 14; x.strokeRect(7, 7, 1186, 616);
 
     x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-    x.fillStyle = '#19b5a5'; x.font = '700 28px "Barlow Condensed", sans-serif';
-    x.fillText('GRADIENT DESCENT: SYDNEY  ·  BONDI TO BARANGAROO', 64, 84);
-    x.font = '190px "Bungee", "Arial Black", sans-serif';
-    x.fillStyle = '#9b7fe6'; x.fillText(formatTime(result.ms), 70, 286);
-    x.fillStyle = '#ffb347'; x.fillText(formatTime(result.ms), 62, 278);
-    x.fillStyle = '#f4efe6'; x.font = '700 56px "Barlow Condensed", sans-serif';
-    x.fillText(verdictFor(result.ms / 1000), 64, 364);
-    x.font = '700 30px "Courier Prime", "Courier New", monospace';
+    x.fillStyle = '#0b6f6a'; x.font = '700 28px "Barlow Condensed", sans-serif';
+    x.fillText('GRADIENT DESCENT: SYDNEY  ·  BONDI TO BARANGAROO', 56, 84);
+    x.save(); x.translate(56, 262); x.rotate(-0.045);
+    x.font = '178px "Shrikhand", Georgia, serif'; x.lineJoin = 'round';
+    x.fillStyle = INK; x.fillText(formatTime(result.ms), 8, 8);
+    x.strokeStyle = INK; x.lineWidth = 12; x.strokeText(formatTime(result.ms), 0, 0);
+    x.fillStyle = CORAL; x.fillText(formatTime(result.ms), 0, 0);
+    x.restore();
+    x.fillStyle = INK; x.font = '700 54px "Barlow Condensed", sans-serif';
+    x.fillText(verdictFor(result.ms / 1000), 56, 362);
+    x.font = '700 28px "Courier Prime", "Courier New", monospace';
     const badge = BADGES[result.badge], bw = x.measureText(badge).width + 32;
-    x.fillStyle = '#333333'; x.fillRect(64, 392, bw, 50); x.strokeStyle = '#8c8c8c'; x.lineWidth = 2; x.strokeRect(64, 392, bw, 50);
-    x.fillStyle = '#f4efe6'; x.fillText(badge, 80, 427);
-    x.font = '600 34px "Barlow Condensed", sans-serif'; x.fillStyle = '#f4efe6';
+    x.fillStyle = '#333333'; x.fillRect(56, 388, bw, 48); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(56, 388, bw, 48);
+    x.fillStyle = PAPER; x.fillText(badge, 72, 421);
+    x.font = '600 34px "Barlow Condensed", sans-serif'; x.fillStyle = INK;
     const who = result.handle ? `${result.handle}${result.rank ? `  ·  #${result.rank} on the board` : ''}` : 'An anonymous driver';
-    x.fillText(who, 64, 500);
-    x.fillStyle = '#b9b2c9';
-    x.fillText(`Car reached ${result.version}  ·  ${result.gpus} GPUs  ·  ${result.hits} incident${result.hits === 1 ? '' : 's'}`, 64, 542);
-    x.fillStyle = '#ffb347'; x.font = '700 28px "Barlow Condensed", sans-serif';
-    x.fillText(`Beat it: ${location.host}`, 64, 592);
-    x.textAlign = 'right'; x.fillStyle = '#f4efe6';
-    x.fillText('A NeurIPS-week game from Airtree', 1136, 592);
+    x.fillText(who, 56, 496);
+    x.fillStyle = '#58627f';
+    x.fillText(`Car reached ${result.version}  ·  ${result.gpus} GPUs  ·  ${result.hits} incident${result.hits === 1 ? '' : 's'}`, 56, 538);
+    x.fillStyle = '#c2412f'; x.font = '700 28px "Barlow Condensed", sans-serif';
+    x.fillText(`Beat it: ${location.host}`, 56, 590);
+    x.textAlign = 'right'; x.fillStyle = PAPER; x.strokeStyle = INK; x.lineWidth = 6; x.lineJoin = 'round';
+    x.strokeText('A NeurIPS-week game from Airtree', 1168, 596); x.fillText('A NeurIPS-week game from Airtree', 1168, 596);
     c.toBlob((blob) => {
       if (!blob) return;
       cardBlob = blob;
@@ -198,7 +207,7 @@ export function createUI({ game, onDrive, sfx }) {
     if (r.ms < best) store.set('gd.best', String(r.ms));
     if (r.ms < TUNING.MIN_MS) $('postForm').hidden = true;
     // The card is drawn with the site's fonts, so wait until they have loaded.
-    const fonts = ['190px "Bungee"', '700 56px "Barlow Condensed"', '600 34px "Barlow Condensed"', '700 30px "Courier Prime"'];
+    const fonts = ['178px "Shrikhand"', '700 56px "Barlow Condensed"', '600 34px "Barlow Condensed"', '700 30px "Courier Prime"'];
     Promise.all(document.fonts ? fonts.map((f) => document.fonts.load(f)) : []).catch(() => {}).then(drawCard);
     loadBoard();
   }
