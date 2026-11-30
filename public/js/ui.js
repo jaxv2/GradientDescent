@@ -140,8 +140,10 @@ export function createUI({ game, onDrive, sfx }) {
     x.strokeStyle = INK; x.lineWidth = 12; x.strokeText(formatTime(result.ms), 0, 0);
     x.fillStyle = CORAL; x.fillText(formatTime(result.ms), 0, 0);
     x.restore();
+    x.fillStyle = '#0b6f6a'; x.font = '700 24px "Barlow Condensed", sans-serif';
+    x.fillText('REVIEWERS’ VERDICT', 56, 314);
     x.fillStyle = INK; x.font = '700 54px "Barlow Condensed", sans-serif';
-    x.fillText(verdictFor(result.ms / 1000), 56, 362);
+    x.fillText(verdictFor(result.ms / 1000), 56, 366);
     x.font = '700 28px "Courier Prime", "Courier New", monospace';
     const badge = BADGES[result.badge], bw = x.measureText(badge).width + 32;
     x.fillStyle = '#333333'; x.fillRect(56, 388, bw, 48); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(56, 388, bw, 48);
