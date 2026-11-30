@@ -32,6 +32,8 @@ export const TUNING = {
   GATE_UPGRADES: 12,   // upgrades needed to crack the tunnel toll gate (12 = car v2.2)
   PACE_T: 110,         // a player who never steers is carried home in this many seconds
   PACE_P: 1.6,         // shape of that safety-net curve (higher = slower start, faster end)
+  TOUCH_DRIFT: 0.35,   // on touch screens, bends push the car outwards only this much (1 = same as keyboard)
+  TOUCH_STEER: 1.6,    // steering speed on touch screens (keyboard is 1.9); lower is gentler
   DISCLOSE_COST: 0.5,  // seconds added for disclosing responsibly
   MIN_MS: 62000,       // nothing faster than this is physically possible; the server rejects it
 };

@@ -15,7 +15,7 @@ export function createGame(track, emit) {
   function reset(mode) {
     Object.assign(s, {
       mode,                 // 'attract' (title screen), 'drive', or 'done'
-      t: 0, pos: 0, v: 0, x: 0, vx: 0, input: 0,
+      t: 0, pos: 0, v: 0, x: 0, vx: 0, input: 0, assist: false,
       u: 0, upT: T.UP_INTERVAL, gpus: 0,
       boostT: 0, slowT: 0, twitchT: 0,
       air: false, airFrom: 0, airTo: 1, airP: 0,
@@ -167,12 +167,16 @@ export function createGame(track, emit) {
     const sp = Math.max(0.4, Math.min(1.5, s.v / T.V0));
     let steer = s.air ? 0 : s.input;
     if (s.auto && steer === 0) steer = Math.max(-1, Math.min(1, -s.x * 1.5));
-    let rate = 1.9, grip = seg.surf === 1 ? 2.2 : 12;
-    if (s.twitchT > 0) { s.twitchT -= dt; rate = 3.3; steer += Math.sin(s.t * 31) * 0.3; }
+    // Touch screens get help: holding a side of a phone is a blunt control, so the
+    // steering is gentler, bends push less, and the kerb acts as a wall.
+    const A = s.assist;
+    let rate = A ? T.TOUCH_STEER : 1.9, grip = seg.surf === 1 ? (A ? 4.5 : 2.2) : 12;
+    if (s.twitchT > 0) { s.twitchT -= dt; rate = A ? 2.4 : 3.3; steer += Math.sin(s.t * 31) * (A ? 0.15 : 0.3); }
     s.vx += (steer * rate - s.vx) * Math.min(1, grip * dt);
     s.x += s.vx * dt;
-    if (!s.air) s.x -= dt * sp * seg.curve * 0.19 * (seg.surf === 1 ? 1.35 : 1);
-    s.x = Math.max(-1.9, Math.min(1.9, s.x));
+    if (!s.air) s.x -= dt * sp * seg.curve * 0.19 * (A ? T.TOUCH_DRIFT : 1) * (seg.surf === 1 ? 1.35 : 1);
+    const edge = A ? 0.98 : 1.9;
+    if (Math.abs(s.x) > edge) { s.x = Math.sign(s.x) * edge; if (A) s.vx = 0; }
     s.steerVis += (s.vx / 1.9 - s.steerVis) * Math.min(1, dt * 10);
 
     // Move forward, and deal with everything on each segment passed.

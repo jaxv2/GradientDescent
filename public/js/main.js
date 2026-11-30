@@ -71,13 +71,20 @@ const pointers = new Map();
 const LEFT = ['ArrowLeft', 'a', 'A'], RIGHT = ['ArrowRight', 'd', 'D'];
 window.addEventListener('keydown', (e) => {
   if (e.target instanceof HTMLInputElement) return;
-  if (LEFT.includes(e.key) || RIGHT.includes(e.key)) { keys.add(e.key); e.preventDefault(); }
+  if (LEFT.includes(e.key) || RIGHT.includes(e.key)) { keys.add(e.key); assist = false; e.preventDefault(); }
   if ((e.key === 'Enter' || e.key === ' ') && ui.isTitle() && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); ui.startDrive(); }
 });
 window.addEventListener('keyup', (e) => keys.delete(e.key));
 window.addEventListener('blur', () => { keys.clear(); pointers.clear(); });
-const side = (e) => (e.clientX < window.innerWidth / 2 ? -1 : 1);
-canvas.addEventListener('pointerdown', (e) => { pointers.set(e.pointerId, side(e)); e.preventDefault(); });
+// Touch steering is graded: near the middle of the screen is a gentle turn,
+// out towards the edge is a full one.
+const side = (e) => {
+  const half = window.innerWidth / 2, d = (e.clientX - half) / half;
+  return Math.sign(d || 1) * Math.min(1, 0.45 + Math.abs(d) * 0.9);
+};
+// Steering help is on for fingers (and mice), off for keyboards.
+let assist = window.matchMedia ? window.matchMedia('(pointer: coarse)').matches : false;
+canvas.addEventListener('pointerdown', (e) => { assist = true; pointers.set(e.pointerId, side(e)); e.preventDefault(); });
 canvas.addEventListener('pointermove', (e) => { if (pointers.has(e.pointerId)) pointers.set(e.pointerId, side(e)); });
 for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) canvas.addEventListener(ev, (e) => pointers.delete(e.pointerId));
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -99,6 +106,7 @@ function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now; acc += dt; clock += dt;
   game.s.input = readInput();
+  game.s.assist = assist;
   while (acc >= STEP) { game.update(STEP); acc -= STEP; }
   render(ctx, V, game, track, clock, dt);
   if (game.s.mode === 'drive') ui.frame(dt);

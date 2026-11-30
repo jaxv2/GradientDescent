@@ -102,6 +102,10 @@ A few choices, and why:
 - **No installed packages.** The game uses only what browsers and Node.js
   already provide, so there is no third-party code to keep patched. The three
   fonts are open-source and served from this site (`public/fonts`).
+- **Touch screens get steering help.** Holding a side of a phone is a blunt
+  control, so on touch the steering is gentler, bends push the car outwards
+  less, and the kerb acts as a wall. Keyboard players get none of this. The
+  two numbers are `TOUCH_DRIFT` and `TOUCH_STEER` in `content.js`.
 - **Everyone drives the same road.** Objects are placed from a fixed seed, so
   the leaderboard is fair.
 - **The browser makes no calls to anyone else.** The site's security headers

@@ -158,7 +158,7 @@ a { color: var(--deep-coral); }
   .panel { max-width: none; padding: 18px 16px 24px; box-shadow: 5px 5px 0 var(--ink); }
   .panel-wide { display: flex; flex-direction: column; gap: 18px; }
   .finish-main, .finish-side { display: contents; }
-  .finish-result { order: 1; } .event { order: 2; } .finish-actions { order: 3; } .finish-board { order: 4; }
+  .finish-result { order: 1; } .finish-actions { order: 2; } .event { order: 3; } .finish-board { order: 4; }
   .btn-go { align-self: stretch; }
 }
 /* Wide screens: the leg card moves to the left of the sky, clear of the road ahead. */
