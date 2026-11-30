@@ -3,7 +3,7 @@
 A two-minute driving game for NeurIPS week. You drive from Bondi to Barangaroo,
 past landmarks renamed after NeurIPS 2026 workshops, in a car that upgrades
 itself. The finish line is Rekodo, where Airtree's "Off the record" social is held.
-There is a public leaderboard.
+There is a public leaderboard, and a button that copies your result as a picture for social media.
 
 It is a parody made for fun. It is not affiliated with or endorsed by the
 NeurIPS Foundation. The Cryptography Incident Review Group is a real,
@@ -87,7 +87,7 @@ breaking the others.
 | `public/js/track.js` | Turns that list into the road: a row of short segments. |
 | `public/js/game.js` | **The rules.** Where the car is, what it hit. No drawing. |
 | `public/js/render.js`, `sprites.js`, `backdrops.js` | **The drawing.** Reads the game's state and paints a frame. |
-| `public/js/ui.js` | Text on screen, the two menus, the leaderboard list. |
+| `public/js/ui.js` | Text on screen, the two menus, the leaderboard list, the score card. |
 | `public/js/main.js` | The loop: read controls, advance the rules, draw. Sixty times a second. |
 | `api/scores.js` | **The server.** Receives times and hands out the top 20. |
 | `lib/validate.js` | Checks every score the server receives. The browser is never trusted. |

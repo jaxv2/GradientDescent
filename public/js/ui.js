@@ -1,6 +1,6 @@
 // ui.js
 // Everything on screen that is not the road: the heads-up display, the title
-// and finish screens, and the leaderboard.
+// and finish screens, the leaderboard, and the score card.
 // The game tells this file what happened ("the player hit Reviewer 2");
 // this file decides how to show it.
 
@@ -104,8 +104,77 @@ export function createUI({ game, onDrive, sfx }) {
       posted = true;
       say(j.improved ? `Posted. You are #${j.rank} of ${j.total}.` : `Your best of ${formatTime(j.best)} stands. You are #${j.rank} of ${j.total}.`, 'good');
       result.rank = j.rank; result.handle = handle;
+      cardSay('');
       loadBoard();
     } catch { say('Could not reach the leaderboard. Check your connection and try again.', 'bad'); $('postBtn').disabled = false; }
+  });
+
+  // ---------- score card ----------
+  // Draws the player's result as a 1200 x 630 picture (the size social sites
+  // prefer) and puts it on the clipboard, ready to paste into a post.
+  function drawCard() {
+    const INK = '#14213d', PAPER = '#fbf1dc', CORAL = '#ff6b5a', TEAL = '#1aa6a0', SUN = '#ffc94d';
+    const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
+    const x = c.getContext('2d');
+    x.fillStyle = PAPER; x.fillRect(0, 0, 1200, 630);
+    // right-hand side: a striped sun over the sea, printed in three flat colours
+    x.save(); x.beginPath(); x.rect(760, 0, 440, 630); x.clip();
+    x.fillStyle = '#a5e3d6'; x.fillRect(760, 0, 440, 630);
+    x.fillStyle = SUN; x.beginPath(); x.arc(980, 300, 170, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = INK; x.lineWidth = 8; x.stroke();
+    x.fillStyle = '#a5e3d6';
+    for (let i = 0; i < 4; i++) { const yy = 330 + i * 34; x.fillRect(790, yy, 380, 8 + i * 4); }
+    x.fillStyle = TEAL; x.fillRect(760, 430, 440, 200);
+    x.fillStyle = INK; x.fillRect(760, 424, 440, 8);
+    x.fillStyle = PAPER; for (let i = 0; i < 3; i++) x.fillRect(790 + i * 60, 470 + i * 44, 300 - i * 40, 8);
+    x.restore();
+    x.fillStyle = INK; x.fillRect(756, 0, 8, 630);
+    x.strokeStyle = INK; x.lineWidth = 14; x.strokeRect(7, 7, 1186, 616);
+
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    x.fillStyle = '#0b6f6a'; x.font = '700 28px "Barlow Condensed", sans-serif';
+    x.fillText('GRADIENT DESCENT: SYDNEY  ·  BONDI TO BARANGAROO', 56, 84);
+    x.save(); x.translate(56, 262); x.rotate(-0.045);
+    x.font = '178px "Shrikhand", Georgia, serif'; x.lineJoin = 'round';
+    x.fillStyle = INK; x.fillText(formatTime(result.ms), 8, 8);
+    x.strokeStyle = INK; x.lineWidth = 12; x.strokeText(formatTime(result.ms), 0, 0);
+    x.fillStyle = CORAL; x.fillText(formatTime(result.ms), 0, 0);
+    x.restore();
+    x.fillStyle = INK; x.font = '700 54px "Barlow Condensed", sans-serif';
+    x.fillText(verdictFor(result.ms / 1000), 56, 362);
+    x.font = '700 28px "Courier Prime", "Courier New", monospace';
+    const badge = BADGES[result.badge], bw = x.measureText(badge).width + 32;
+    x.fillStyle = '#333333'; x.fillRect(56, 388, bw, 48); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(56, 388, bw, 48);
+    x.fillStyle = PAPER; x.fillText(badge, 72, 421);
+    x.font = '600 34px "Barlow Condensed", sans-serif'; x.fillStyle = INK;
+    const who = result.handle ? `${result.handle}${result.rank ? `  ·  #${result.rank} on the board` : ''}` : 'An anonymous driver';
+    x.fillText(who, 56, 496);
+    x.fillStyle = '#58627f';
+    x.fillText(`Car reached ${result.version}  ·  ${result.gpus} GPUs  ·  ${result.hits} incident${result.hits === 1 ? '' : 's'}`, 56, 538);
+    x.fillStyle = '#c2412f'; x.font = '700 28px "Barlow Condensed", sans-serif';
+    x.fillText(`Beat it: ${location.host}`, 56, 590);
+    x.textAlign = 'right'; x.fillStyle = PAPER; x.strokeStyle = INK; x.lineWidth = 6; x.lineJoin = 'round';
+    x.strokeText('A NeurIPS-week game from Airtree', 1168, 596); x.fillText('A NeurIPS-week game from Airtree', 1168, 596);
+    return c;
+  }
+  const cardBlob = () => new Promise((resolve, reject) => drawCard().toBlob((b) => (b ? resolve(b) : reject(new Error('no image'))), 'image/png'));
+  function cardSay(text, kind) { $('cardMsg').textContent = text; $('cardMsg').className = 'post-msg ' + (kind || ''); }
+  $('cardBtn').addEventListener('click', async () => {
+    if (!result) return;
+    try {
+      // The picture is handed over as a promise, which is what Safari needs.
+      await navigator.clipboard.write([new ClipboardItem({ 'image/png': cardBlob() })]);
+      cardSay('Copied. Paste it into your post.', 'good');
+    } catch {
+      // Some browsers will not put pictures on the clipboard. Save it instead.
+      try {
+        const blob = await cardBlob(), a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'gradient-descent-sydney.png';
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        cardSay('Your browser would not copy a picture, so it was saved to your downloads instead.', 'good');
+      } catch { cardSay('Could not make the picture. Take a screenshot instead.', 'bad'); }
+    }
   });
 
   // ---------- screens ----------
@@ -113,7 +182,7 @@ export function createUI({ game, onDrive, sfx }) {
     $('title').hidden = true; $('finish').hidden = true; $('hud').hidden = false; $('mute').hidden = false;
     $('toast').hidden = true; $('nav').hidden = true; $('legCard').hidden = true; $('auto').hidden = true;
     $('hint').classList.remove('gone'); hintT = 6; toastT = navT = cardT = 0; navAfter = null;
-    result = null; posted = false; $('postBtn').disabled = false; say('');
+    result = null; posted = false; $('postBtn').disabled = false; say(''); cardSay('');
     onDrive();
   }
   $('drive').addEventListener('click', startDrive);
@@ -129,6 +198,8 @@ export function createUI({ game, onDrive, sfx }) {
     const best = Number(store.get('gd.best')) || Infinity;
     if (r.ms < best) store.set('gd.best', String(r.ms));
     if (r.ms < TUNING.MIN_MS) $('postForm').hidden = true;
+    // The card is drawn with the site's fonts; fetch them now so the copy button is instant.
+    if (document.fonts) for (const f of ['178px "Shrikhand"', '700 54px "Barlow Condensed"', '600 34px "Barlow Condensed"', '700 28px "Courier Prime"']) document.fonts.load(f);
     loadBoard();
   }
 

@@ -133,6 +133,8 @@ a { color: var(--deep-coral); }
 .post input { flex: 1 1 180px; min-width: 0; font: inherit; font-weight: 700; color: var(--ink); background: #fffaf0; border: var(--line); border-radius: 8px; padding: 8px 12px; }
 .post input::placeholder { color: #8b93a8; }
 .post .btn { background: var(--teal); color: var(--paper); }
+.cardcopy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.cardcopy .btn { background: var(--coral); }
 .post-msg { margin: 0; min-height: 1.35em; font-size: 16px; font-weight: 600; }
 .post-msg.bad { color: var(--deep-coral); }
 .post-msg.good { color: #0f7d4a; }
