@@ -74,7 +74,7 @@ a { color: var(--sodium); }
 /* ---------- Screens ---------- */
 .screen { position: fixed; inset: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; background: linear-gradient(90deg, rgba(13, 11, 26, .93) 0, rgba(13, 11, 26, .86) 440px, rgba(13, 11, 26, 0) 760px); }
 .panel { width: 100%; max-width: 460px; padding: 28px 24px 56px; display: flex; flex-direction: column; gap: 14px; }
-.panel-wide { max-width: 980px; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.panel-wide { max-width: 1020px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; align-items: start; }
 #finish.screen { background: rgba(13, 11, 26, .92); }
 .finish-main, .finish-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
@@ -133,16 +133,26 @@ a { color: var(--sodium); }
 .share { display: flex; flex-direction: column; gap: 10px; }
 .card { width: 100%; max-width: 520px; height: auto; border-radius: 8px; border: 2px solid var(--dusk); background: var(--dusk); }
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.event { border-left: 6px solid var(--alarm); padding: 4px 0 4px 12px; margin-top: 8px; }
-.event-name { margin: 0; font-family: var(--display); font-size: 18px; }
-.event-blurb { margin: 2px 0 0; color: var(--mute); font-size: 16px; }
+/* The event card borrows the poster's own colours (dark green, gold) so it reads
+   as the destination, not as one more panel of the game. */
+.event { background: #0c2016; border: 2px solid #e3c98f; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 6px 6px 0 rgba(227, 201, 143, .28); }
+.event-kicker { margin: 0; color: #e3c98f; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
+.event-poster { display: block; border-radius: 8px; overflow: hidden; line-height: 0; }
+.event-poster img { width: 100%; height: auto; display: block; }
+.event-name { margin: 2px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 6vw, 30px); line-height: 1; color: #f3dfae; }
+.event-blurb { margin: 0; font-size: 18px; line-height: 1.3; color: var(--paper); }
+.btn-event { align-self: stretch; background: #e3c98f; color: #0c2016; font-size: 19px; box-shadow: none; }
+.btn-event:hover, .btn-event:active { box-shadow: none; transform: none; background: #f3dfae; }
+.finish-result, .finish-actions, .finish-board { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
 .mute { position: fixed; left: 12px; bottom: 12px; font: inherit; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--paper); background: rgba(13, 11, 26, .75); border: 1px solid var(--jac); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
 
 @media (max-width: 760px) {
   .screen { background: rgba(13, 11, 26, .86); }
   .panel { max-width: none; padding: 22px 18px 64px; }
-  .panel-wide { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .panel-wide { display: flex; flex-direction: column; gap: 20px; }
+  .finish-main, .finish-side { display: contents; }
+  .finish-result { order: 1; } .event { order: 2; } .finish-actions { order: 3; } .finish-board { order: 4; }
   .btn-go { align-self: stretch; }
 }
 /* Wide screens: the leg card moves to the left of the sky, clear of the road ahead. */

@@ -10,7 +10,8 @@ export const SITE = {
   event: {
     name: 'Off the record',
     blurb: 'A NeurIPS after-hours social, presented by Airtree',
-    venue: 'Rekodo, Barangaroo',
+    venue: 'Rekodo Vinyl Bar, Barangaroo House',
+    details: 'Drinks and food from 6 pm, short talks from 7 pm.',
     url: 'https://luma.com/a9fnug18',
   },
   disclaimer:

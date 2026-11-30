@@ -34,9 +34,10 @@ export function createUI({ game, onDrive, sfx }) {
   gb.textContent = `Reach car v${(1 + TUNING.GATE_UPGRADES / 10).toFixed(1)} by the Harbour Tunnel`;
   $('gateRule').append(gb, ' and it cracks the toll gate for you. Then decide whether to disclose.');
   for (const id of ['fineTitle', 'fineFinish']) $(id).textContent = SITE.disclaimer;
-  $('eventLink').textContent = `${SITE.event.name} →`;
+  $('eventHead').textContent = SITE.event.name;
   $('eventLink').href = SITE.event.url;
-  $('eventBlurb').textContent = `${SITE.event.blurb}. ${SITE.event.venue}. Check the event page for spots.`;
+  $('eventPoster').href = SITE.event.url;
+  $('eventBlurb').textContent = `${SITE.event.blurb}. ${SITE.event.venue}. ${SITE.event.details}`;
   for (const L of LEGS) {
     const li = document.createElement('li');
     const top = document.createElement('div'); top.className = 'r-top';
@@ -196,7 +197,10 @@ export function createUI({ game, onDrive, sfx }) {
     const best = Number(store.get('gd.best')) || Infinity;
     if (r.ms < best) store.set('gd.best', String(r.ms));
     if (r.ms < TUNING.MIN_MS) $('postForm').hidden = true;
-    drawCard(); loadBoard();
+    // The card is drawn with the site's fonts, so wait until they have loaded.
+    const fonts = ['190px "Bungee"', '700 56px "Barlow Condensed"', '600 34px "Barlow Condensed"', '700 30px "Courier Prime"'];
+    Promise.all(document.fonts ? fonts.map((f) => document.fonts.load(f)) : []).catch(() => {}).then(drawCard);
+    loadBoard();
   }
 
   // ---------- events from the game ----------

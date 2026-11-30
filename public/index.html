@@ -69,6 +69,7 @@
 <main id="finish" class="screen" hidden>
   <div class="panel panel-wide">
     <div class="finish-main">
+      <div class="finish-result">
       <p class="kicker">You made it to Rekodo</p>
       <div class="result">
         <div class="bigtime" id="finalTime">0:00.0</div>
@@ -79,6 +80,9 @@
         </div>
       </div>
       <p class="otr">Off the record. Cryptography is over, so nothing is.</p>
+      </div>
+
+      <div class="finish-actions">
 
       <form id="postForm" class="post" novalidate>
         <label for="handle">Name for the leaderboard</label>
@@ -100,17 +104,25 @@
         </div>
       </div>
       <button id="again" class="btn btn-go" type="button">Drive again</button>
+      </div>
     </div>
 
     <aside class="finish-side">
-      <h2 class="sub">Leaderboard</h2>
-      <ol class="board" id="boardFull"></ol>
-      <p class="board-note" id="boardFullNote"></p>
-      <div class="event">
-        <p class="event-name"><a id="eventLink" target="_blank" rel="noopener"></a></p>
+      <section class="event" aria-labelledby="eventHead">
+        <p class="event-kicker">You have arrived at</p>
+        <a id="eventPoster" class="event-poster" target="_blank" rel="noopener">
+          <img src="/off-the-record.jpg" width="632" height="624" alt="Poster: Airtree presents Off the record, Sydney 2026. A gold record on a turntable. Sponsored by AWS Startups.">
+        </a>
+        <h2 class="event-name" id="eventHead"></h2>
         <p class="event-blurb" id="eventBlurb"></p>
+        <a id="eventLink" class="btn btn-event" target="_blank" rel="noopener">See the event page</a>
+      </section>
+      <div class="finish-board">
+        <h2 class="sub">Leaderboard</h2>
+        <ol class="board" id="boardFull"></ol>
+        <p class="board-note" id="boardFullNote"></p>
+        <p class="fine" id="fineFinish"></p>
       </div>
-      <p class="fine" id="fineFinish"></p>
     </aside>
   </div>
 </main>

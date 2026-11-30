@@ -54,7 +54,7 @@ curl -X DELETE https://YOUR-SITE/api/scores \
 
 ### Link previews on social media
 
-`public/og.png` is the picture shown when the link is posted. If a platform
+`public/og.png` is the picture shown when the link is posted. (`public/off-the-record.jpg` is the event poster on the finish screen; replace the file to change it.) If a platform
 shows no picture, open `public/index.html` and change `/og.png` in the
 `og:image` line to the full address, e.g. `https://your-site/og.png`.
 
