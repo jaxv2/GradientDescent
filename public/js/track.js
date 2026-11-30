@@ -12,7 +12,7 @@ export const CAM_D = 1 / Math.tan((100 / 2) * Math.PI / 180);
 export const PZ = CAM_H * CAM_D; // how far ahead of the camera the car sits
 
 const LANES = [-0.62, 0, 0.62];
-const WIDTH = { gpu: 0.26, r2: 0.24, tube: 0.34, wave: 0.56, shell: 0.12, lr: 0.26 };
+const WIDTH = { gpu: 0.3, r2: 0.24, tube: 0.34, wave: 0.56, shell: 0.12, lr: 0.26 };
 
 const easeIn = (a, b, p) => a + (b - a) * p * p;
 const easeInOut = (a, b, p) => a + (b - a) * (-Math.cos(p * Math.PI) / 2 + 0.5);

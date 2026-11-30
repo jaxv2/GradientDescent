@@ -53,17 +53,41 @@ const MONO = '"Courier Prime", "Courier New", monospace';
 
 export const SPR = {
   // ---- things on the road ----
+  // A graphics card, seen from the fan side: metal bracket on the left, a
+  // shroud with three spinning fans, and the gold edge connector underneath.
   gpu(ctx, x, y, u, o, t) {
-    const w = u * 0.36, h = w * 0.52, by = y - u * 0.3 + Math.sin(t * 5 + o.s) * u * 0.035;
-    oval(ctx, x, y, w * 0.45, w * 0.09, 'rgba(0,0,0,.28)');
-    oval(ctx, x, by - h / 2, w * 0.85, h * 1.1, 'rgba(110,255,170,.18)');
-    ctx.fillStyle = C.gpu; rr(ctx, x - w / 2, by - h, w, h, h * 0.14); inkFill(ctx);
-    ctx.fillStyle = '#0c3b22'; rr(ctx, x - w * 0.44, by - h * 0.9, w * 0.88, h * 0.62, h * 0.1); inkFill(ctx);
-    for (const dx of [-0.2, 0.2]) {
-      oval(ctx, x + w * dx, by - h * 0.59, h * 0.25, h * 0.25, '#15171c');
-      oval(ctx, x + w * dx, by - h * 0.59, h * 0.08, h * 0.08, C.steel);
+    const w = u * 0.5, h = w * 0.4, by = y - u * 0.26 + Math.sin(t * 5 + o.s) * u * 0.035;
+    const left = x - w / 2, top = by - h;
+    oval(ctx, x, y, w * 0.45, w * 0.07, 'rgba(0,0,0,.28)');
+    oval(ctx, x, by - h / 2, w * 0.72, h * 1.05, 'rgba(110,255,170,.22)');
+    // circuit board, with the connector's gold fingers along the bottom edge
+    ctx.fillStyle = C.gpu; rr(ctx, left + w * 0.06, top + h * 0.12, w * 0.92, h * 0.88, h * 0.06); inkFill(ctx);
+    ctx.fillStyle = '#f2c94c'; ctx.fillRect(left + w * 0.14, by - h * 0.02, w * 0.5, h * 0.16);
+    if (LW > 0) { ctx.strokeStyle = C.ink; ctx.lineWidth = LW; ctx.strokeRect(left + w * 0.14, by - h * 0.02, w * 0.5, h * 0.16); }
+    ctx.fillStyle = C.ink;
+    for (let i = 1; i < 9; i++) ctx.fillRect(left + w * (0.14 + i * 0.0556) - w * 0.006, by, w * 0.012, h * 0.14);
+    // shroud
+    ctx.fillStyle = '#2c3654'; rr(ctx, left + w * 0.08, top, w * 0.92, h * 0.8, h * 0.14); inkFill(ctx);
+    ctx.fillStyle = C.teal; ctx.fillRect(left + w * 0.12, top + h * 0.68, w * 0.84, h * 0.07);
+    // three fans
+    const r = h * 0.27;
+    for (let i = 0; i < 3; i++) {
+      const fx = left + w * (0.25 + i * 0.28), fy = top + h * 0.36, spin = t * 14 + i;
+      oval(ctx, fx, fy, r, r, '#11182c');
+      ctx.strokeStyle = '#8a94a6'; ctx.lineWidth = Math.max(1, r * 0.22); ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let k = 0; k < 5; k++) {
+        const a = spin + (k * TAU) / 5;
+        ctx.moveTo(fx + Math.cos(a) * r * 0.25, fy + Math.sin(a) * r * 0.25);
+        ctx.lineTo(fx + Math.cos(a + 0.5) * r * 0.78, fy + Math.sin(a + 0.5) * r * 0.78);
+      }
+      ctx.stroke();
+      oval(ctx, fx, fy, r * 0.24, r * 0.24, C.paper);
     }
-    ctx.fillStyle = '#f2c94c'; ctx.fillRect(x - w * 0.3, by - h * 0.12, w * 0.6, h * 0.12);
+    // bracket with its display ports
+    ctx.fillStyle = '#c9d0de'; rr(ctx, left, top - h * 0.1, w * 0.08, h * 1.22, w * 0.015); inkFill(ctx);
+    ctx.fillStyle = C.ink;
+    for (let i = 0; i < 3; i++) ctx.fillRect(left + w * 0.025, top + h * (0.08 + i * 0.3), w * 0.03, h * 0.18);
   },
   r2(ctx, x, y, u, o, t) {
     const h = u * 0.62, w = u * 0.24;

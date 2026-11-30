@@ -139,7 +139,6 @@ a { color: var(--deep-coral); }
 .post-msg.bad { color: var(--deep-coral); }
 .post-msg.good { color: #0f7d4a; }
 .share { display: flex; flex-direction: column; gap: 10px; }
-.card { width: 100%; max-width: 520px; height: auto; border-radius: 8px; border: var(--line); background: var(--sand); box-shadow: 4px 4px 0 var(--ink); }
 .share-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* The event card borrows the poster's own colours (dark green, gold) so it reads

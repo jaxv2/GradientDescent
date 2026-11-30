@@ -1,6 +1,6 @@
 // ui.js
 // Everything on screen that is not the road: the heads-up display, the title
-// and finish screens, the leaderboard, and the share card.
+// and finish screens, the leaderboard, and the share buttons.
 // The game tells this file what happened ("the player hit Reviewer 2");
 // this file decides how to show it.
 
@@ -25,7 +25,7 @@ export function createUI({ game, onDrive, sfx }) {
   const s = game.s;
   const pid = playerId();
   let board = { state: 'loading', scores: [], total: 0, closed: false };
-  let result = null, cardBlob = null, posted = false;
+  let result = null, posted = false;
   let toastT = 0, navT = 0, navAfter = null, cardT = 0, hintT = 6;
 
   // ---------- static text ----------
@@ -62,8 +62,8 @@ export function createUI({ game, onDrive, sfx }) {
   function renderBoard() {
     const notes = {
       loading: 'Loading times…',
-      off: 'The leaderboard is not connected yet. Your time still makes a share card.',
-      down: 'The leaderboard cannot be reached right now. Your time still makes a share card.',
+      off: 'The leaderboard is not connected yet.',
+      down: 'The leaderboard cannot be reached right now.',
       ok: board.scores.length ? (board.closed ? 'The board is closed. Final standings.' : `${board.total} driver${board.total === 1 ? '' : 's'} so far.`) : 'No times yet. Set the first one.',
     };
     for (const [listId, noteId, n] of [['boardMini', 'boardMiniNote', 5], ['boardFull', 'boardFullNote', 20]]) {
@@ -104,81 +104,17 @@ export function createUI({ game, onDrive, sfx }) {
       posted = true;
       say(j.improved ? `Posted. You are #${j.rank} of ${j.total}.` : `Your best of ${formatTime(j.best)} stands. You are #${j.rank} of ${j.total}.`, 'good');
       result.rank = j.rank; result.handle = handle;
-      drawCard(); loadBoard();
+      loadBoard();
     } catch { say('Could not reach the leaderboard. Check your connection and try again.', 'bad'); $('postBtn').disabled = false; }
   });
 
-  // ---------- share card ----------
+  // ---------- sharing ----------
   const caption = () =>
     `${formatTime(result.ms)} from Bondi to Barangaroo in Gradient Descent: Sydney. ${verdictFor(result.ms / 1000)}. ${BADGES[result.badge]}. Beat it: ${location.origin}`;
-
-  function drawCard() {
-    const INK = '#14213d', PAPER = '#fbf1dc', CORAL = '#ff6b5a', TEAL = '#1aa6a0', SUN = '#ffc94d';
-    const c = document.createElement('canvas'); c.width = 1200; c.height = 630;
-    const x = c.getContext('2d');
-    x.fillStyle = PAPER; x.fillRect(0, 0, 1200, 630);
-    // right-hand side: a striped sun over the sea, printed in three flat colours
-    x.save(); x.beginPath(); x.rect(760, 0, 440, 630); x.clip();
-    x.fillStyle = '#a5e3d6'; x.fillRect(760, 0, 440, 630);
-    x.fillStyle = SUN; x.beginPath(); x.arc(980, 300, 170, 0, Math.PI * 2); x.fill();
-    x.strokeStyle = INK; x.lineWidth = 8; x.stroke();
-    x.fillStyle = '#a5e3d6';
-    for (let i = 0; i < 4; i++) { const yy = 330 + i * 34; x.fillRect(790, yy, 380, 8 + i * 4); }
-    x.fillStyle = TEAL; x.fillRect(760, 430, 440, 200);
-    x.fillStyle = INK; x.fillRect(760, 424, 440, 8);
-    x.fillStyle = PAPER; for (let i = 0; i < 3; i++) x.fillRect(790 + i * 60, 470 + i * 44, 300 - i * 40, 8);
-    x.restore();
-    x.fillStyle = INK; x.fillRect(756, 0, 8, 630);
-    x.strokeStyle = INK; x.lineWidth = 14; x.strokeRect(7, 7, 1186, 616);
-
-    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
-    x.fillStyle = '#0b6f6a'; x.font = '700 28px "Barlow Condensed", sans-serif';
-    x.fillText('GRADIENT DESCENT: SYDNEY  ·  BONDI TO BARANGAROO', 56, 84);
-    x.save(); x.translate(56, 262); x.rotate(-0.045);
-    x.font = '178px "Shrikhand", Georgia, serif'; x.lineJoin = 'round';
-    x.fillStyle = INK; x.fillText(formatTime(result.ms), 8, 8);
-    x.strokeStyle = INK; x.lineWidth = 12; x.strokeText(formatTime(result.ms), 0, 0);
-    x.fillStyle = CORAL; x.fillText(formatTime(result.ms), 0, 0);
-    x.restore();
-    x.fillStyle = INK; x.font = '700 54px "Barlow Condensed", sans-serif';
-    x.fillText(verdictFor(result.ms / 1000), 56, 362);
-    x.font = '700 28px "Courier Prime", "Courier New", monospace';
-    const badge = BADGES[result.badge], bw = x.measureText(badge).width + 32;
-    x.fillStyle = '#333333'; x.fillRect(56, 388, bw, 48); x.strokeStyle = INK; x.lineWidth = 4; x.strokeRect(56, 388, bw, 48);
-    x.fillStyle = PAPER; x.fillText(badge, 72, 421);
-    x.font = '600 34px "Barlow Condensed", sans-serif'; x.fillStyle = INK;
-    const who = result.handle ? `${result.handle}${result.rank ? `  ·  #${result.rank} on the board` : ''}` : 'An anonymous driver';
-    x.fillText(who, 56, 496);
-    x.fillStyle = '#58627f';
-    x.fillText(`Car reached ${result.version}  ·  ${result.gpus} GPUs  ·  ${result.hits} incident${result.hits === 1 ? '' : 's'}`, 56, 538);
-    x.fillStyle = '#c2412f'; x.font = '700 28px "Barlow Condensed", sans-serif';
-    x.fillText(`Beat it: ${location.host}`, 56, 590);
-    x.textAlign = 'right'; x.fillStyle = PAPER; x.strokeStyle = INK; x.lineWidth = 6; x.lineJoin = 'round';
-    x.strokeText('A NeurIPS-week game from Airtree', 1168, 596); x.fillText('A NeurIPS-week game from Airtree', 1168, 596);
-    c.toBlob((blob) => {
-      if (!blob) return;
-      cardBlob = blob;
-      const img = $('card'); if (img.src) URL.revokeObjectURL(img.src);
-      img.src = URL.createObjectURL(blob);
-      const file = new File([blob], 'gradient-descent-sydney.png', { type: 'image/png' });
-      $('shareBtn').hidden = !(navigator.canShare && navigator.canShare({ files: [file] }));
-    }, 'image/png');
-    const text = encodeURIComponent(caption());
-    $('xLink').href = `https://twitter.com/intent/tweet?text=${text}`;
+  function setShareLinks() {
+    $('xLink').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(caption())}`;
     $('liLink').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin)}`;
   }
-  $('shareBtn').addEventListener('click', async () => {
-    if (!cardBlob) return;
-    const file = new File([cardBlob], 'gradient-descent-sydney.png', { type: 'image/png' });
-    try { await navigator.share({ files: [file], text: caption() }); } catch { /* the person closed the share sheet */ }
-  });
-  $('saveBtn').addEventListener('click', () => {
-    if (!cardBlob) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(cardBlob); a.download = 'gradient-descent-sydney.png';
-    document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  });
   $('copyBtn').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(caption()); $('copyBtn').textContent = 'Copied'; }
     catch { $('copyBtn').textContent = 'Copy failed'; }
@@ -206,9 +142,7 @@ export function createUI({ game, onDrive, sfx }) {
     const best = Number(store.get('gd.best')) || Infinity;
     if (r.ms < best) store.set('gd.best', String(r.ms));
     if (r.ms < TUNING.MIN_MS) $('postForm').hidden = true;
-    // The card is drawn with the site's fonts, so wait until they have loaded.
-    const fonts = ['178px "Shrikhand"', '700 56px "Barlow Condensed"', '600 34px "Barlow Condensed"', '700 30px "Courier Prime"'];
-    Promise.all(document.fonts ? fonts.map((f) => document.fonts.load(f)) : []).catch(() => {}).then(drawCard);
+    setShareLinks();
     loadBoard();
   }
 
