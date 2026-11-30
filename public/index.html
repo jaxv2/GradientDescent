@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Descent: Sydney</title>
+<meta name="description" content="Bondi to Barangaroo in under two minutes. The car improves itself. You may not. A NeurIPS-week driving game from Airtree.">
+<meta name="theme-color" content="#0d0b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gradient Descent: Sydney">
+<meta property="og:description" content="Bondi to Barangaroo in under two minutes. The car improves itself. You may not.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bungee-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="road" aria-label="The road ahead, seen from behind your car"></canvas>
+
+<div id="hud" class="hud" hidden>
+  <div class="hud-top">
+    <div class="hud-leg"><span id="legNo">1/6</span> <span id="legName">Bondi</span></div>
+    <div class="hud-time" id="time">0:00.0</div>
+    <div class="hud-gpu"><span id="gpus">0</span> GPU</div>
+  </div>
+  <div class="hud-car">
+    <span id="ver" class="ver">CAR v1.0</span>
+    <span class="bar" title="Time to the car's next self-upgrade"><i id="upBar"></i></span>
+    <span id="auto" class="auto" hidden>AUTOPILOT</span>
+  </div>
+  <div class="hud-stack">
+    <div id="nav" class="nav" hidden><span class="nav-tag" id="navTag">SAT-NAV · 99% confident</span><span id="navText"></span></div>
+    <div id="legCard" class="legcard" hidden>
+      <p class="legcard-kicker" id="lcKicker"></p>
+      <h2 id="lcTheme"></h2>
+      <p class="legcard-ws" id="lcWorkshop"></p>
+      <p class="legcard-gag" id="lcGag"></p>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+  </div>
+  <div class="hud-speed"><span id="kmh">0</span><small id="kmhUnit">km/h</small></div>
+  <div id="hint" class="hint">Hold the left or right side to steer · or use ← →</div>
+</div>
+
+<main id="title" class="screen">
+  <div class="panel">
+    <p class="kicker">NeurIPS week in Sydney · a driving game from Airtree</p>
+    <h1 class="logo"><span>Gradient</span> <span>Descent</span> <small>Sydney</small></h1>
+    <p class="tag" id="tagline"></p>
+    <button id="drive" class="btn btn-go" type="button">Drive</button>
+    <ul class="rules">
+      <li><b>Steer</b> with ← → or by holding either side of the screen. The car handles the accelerator.</li>
+      <li><b>Collect GPUs.</b> Each one shortens the car's self-upgrade loop, and the gains compound.</li>
+      <li><b>Avoid Reviewer 2.</b> Also poster tubes.</li>
+      <li id="gateRule"></li>
+    </ul>
+    <h2 class="sub">The route</h2>
+    <ol class="route" id="route"></ol>
+    <h2 class="sub">Times to beat</h2>
+    <ol class="board" id="boardMini"></ol>
+    <p class="board-note" id="boardMiniNote"></p>
+    <p class="fine" id="fineTitle"></p>
+  </div>
+</main>
+
+<main id="finish" class="screen" hidden>
+  <div class="panel panel-wide">
+    <div class="finish-main">
+      <p class="kicker">You made it to Rekodo</p>
+      <div class="result">
+        <div class="bigtime" id="finalTime">0:00.0</div>
+        <div class="result-side">
+          <p class="verdict" id="verdict"></p>
+          <p class="pill" id="badge"></p>
+          <p class="stats" id="stats"></p>
+        </div>
+      </div>
+      <p class="otr">Off the record. Cryptography is over, so nothing is.</p>
+
+      <form id="postForm" class="post" novalidate>
+        <label for="handle">Name for the leaderboard</label>
+        <div class="post-row">
+          <input id="handle" name="handle" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="e.g. @yourhandle">
+          <button class="btn" type="submit" id="postBtn">Post my time</button>
+        </div>
+        <p class="post-msg" id="postMsg" role="status"></p>
+      </form>
+
+      <div class="share">
+        <img id="card" class="card" alt="Your share card, showing your time and verdict" width="1200" height="630">
+        <div class="share-actions">
+          <button class="btn btn-quiet" type="button" id="shareBtn" hidden>Share card</button>
+          <button class="btn btn-quiet" type="button" id="saveBtn">Save image</button>
+          <button class="btn btn-quiet" type="button" id="copyBtn">Copy caption</button>
+          <a class="btn btn-quiet" id="xLink" target="_blank" rel="noopener">Post on X</a>
+          <a class="btn btn-quiet" id="liLink" target="_blank" rel="noopener">Share on LinkedIn</a>
+        </div>
+      </div>
+      <button id="again" class="btn btn-go" type="button">Drive again</button>
+    </div>
+
+    <aside class="finish-side">
+      <h2 class="sub">Leaderboard</h2>
+      <ol class="board" id="boardFull"></ol>
+      <p class="board-note" id="boardFullNote"></p>
+      <div class="event">
+        <p class="event-name"><a id="eventLink" target="_blank" rel="noopener"></a></p>
+        <p class="event-blurb" id="eventBlurb"></p>
+      </div>
+      <p class="fine" id="fineFinish"></p>
+    </aside>
+  </div>
+</main>
+
+<button id="mute" class="mute" type="button" aria-pressed="false" hidden>Sound on</button>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>
